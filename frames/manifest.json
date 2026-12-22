@@ -1,0 +1,10 @@
+{
+  "count": 786,
+  "width": 1280,
+  "height": 720,
+  "pattern": "frames/frame_%04d.avif",
+  "source": "video.mp4 (1920x1080 HEVC, 30fps, 786 frames)",
+  "decimation": "every frame (1:1)",
+  "codec": "AV1 (SVT-AV1) still, preset 4, crf 32",
+  "note": "08.12: frames 596-785 from ai-operator video (3D title AI-ОПЕРАТОР). Full frame set for smooth slow-scroll. Re-encoded 2026-06-11 from source video (apps/aim3/content/video) — single-generation loss, -19% weight."
+}
