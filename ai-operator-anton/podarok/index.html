@@ -2,10 +2,15 @@
 <html lang="ru" class="zakryt">
 <head>
 <meta charset="utf-8">
+<script>/* адрес без слеша в конце: картинки лежат рядом со страницей, поэтому сразу на адрес со слешем, имя после # сохраняется */if(/\/[^\/.]+$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#efefef">
 <title>Тебе подарок</title>
+<meta property="og:title" content="Тебе подарок">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://svettutest.github.io/podarok/i/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="i/pechat.webp">
 <style>
 @font-face{font-family:Druk;src:url(f/DrukCyr-Black.woff2) format("woff2");font-weight:900;font-display:block}
@@ -30,10 +35,10 @@ img{display:block}
 .kl .pech,.kl .upak{pointer-events:auto}
 html:not(.pak) .kv{cursor:pointer}
 .kl>picture img,.kl>img{position:absolute;inset:0;width:100%;height:100%}
-.verh{left:0;top:0;width:100%;height:49.94%;transform-origin:50% 0}
-.levo{left:0;top:15.73%;width:50%;height:68.361%;transform-origin:0 50%}
-.pravo{left:49.894%;top:15.73%;width:50.106%;height:68.66%;transform-origin:100% 50%}
-.niz{left:0;top:49.94%;width:100%;height:50.06%;transform-origin:50% 100%}
+.verh{left:0%;top:0%;width:100%;height:50%;transform-origin:50% 0}
+.levo{left:0%;top:12.62%;width:49.841%;height:71.411%;transform-origin:0 50%}
+.pravo{left:48.99%;top:12.62%;width:51.01%;height:71.352%;transform-origin:100% 50%}
+.niz{left:0%;top:49.761%;width:100%;height:50.239%;transform-origin:50% 100%}
 .ten{position:absolute;left:var(--tl);top:var(--tt);width:var(--tw);height:var(--th);pointer-events:none;will-change:transform,opacity}
 .ten img{width:100%;height:100%}
 .t-verh{opacity:.62;transform:translateY(7px);transform-origin:50% 0}
@@ -41,7 +46,7 @@ html:not(.pak) .kv{cursor:pointer}
 .t-levo{transform-origin:0 50%}.t-pravo{transform-origin:100% 50%}
 .t-niz{opacity:0;transform-origin:50% 100%}
 .og{position:absolute;width:var(--os);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
- background:radial-gradient(circle,rgba(255,250,225,.95) 0 9%,rgba(255,206,84,.72) 20%,rgba(255,196,60,.28) 42%,rgba(255,196,60,0) 70%);animation:og 3.6s ease-in-out infinite;animation-delay:var(--d)}
+ background:radial-gradient(circle,rgba(255,251,232,.95) 0 10%,rgba(255,222,130,.6) 24%,rgba(255,214,110,.2) 46%,rgba(255,214,110,0) 70%);animation:og 3.6s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes og{0%,55%,100%{opacity:.08;scale:.7}22%{opacity:1;scale:1.15}}
 .ow{display:none}
 
@@ -69,18 +74,13 @@ html:not(.pak) .kv{cursor:pointer}
 .kn:hover{background:var(--alyj)}
 .kn:focus-visible{outline:3px solid var(--alyj);outline-offset:3px}
 .upak .kn{padding:16px 24px}
-.of{display:none}.est .of{display:block;background:var(--alyj)}.est .of:hover{background:var(--chern)}
-.est .kn{padding:16px;font-size:clamp(13px,3.75vw,16px);white-space:nowrap}
 
-/* лента и бант */
-.lt{position:absolute;overflow:hidden;will-change:transform}
-.lt.g{top:var(--cy);height:var(--lw);width:52%;translate:0 -50%;background:url(i/lenta.webp) center/auto 100% repeat-x}
-.lt.g1{left:-2%;background-position:100% 50%}.lt.g2{right:-2%;background-position:0 50%}
-.lt.ve{left:50%;width:var(--lw);translate:-50% 0;background:url(i/lenta-v.webp) center/100% auto repeat-y}
-.lt.v1{top:-2%;height:calc(var(--cy) + 2%);background-position:50% 100%}.lt.v2{top:var(--cy);height:calc(102% - var(--cy));background-position:50% 0}
-.lenty{position:absolute;inset:0;filter:drop-shadow(0 5px 6px rgba(20,20,20,.28));--lw:min(15vw,8.4vh);--cy:49.94%}
-.bant{position:absolute;left:50%;top:var(--cy);width:var(--bw);aspect-ratio:1;translate:-49.4% -39.7%;--bw:min(76vw,43vh);filter:drop-shadow(0 6px 7px rgba(20,20,20,.3))}
-.bant img{position:absolute;inset:0;width:100%;height:100%;transform-origin:49.4% 39.7%;will-change:transform}
+/* бант развязывается роликом: под ним та же картинка, поверх сам ролик */
+.lenty,.lenty video{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lenty video{object-fit:fill;opacity:0}
+
+/* снег на закрытом конверте: лежит, его сдувает, конверт открывается */
+.pur{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 
 /* поздравление */
 .slova{position:absolute;left:50%;translate:-50% 0;top:15.6%;width:min(74vw,74%);text-align:center;z-index:2;visibility:hidden;cursor:auto}
@@ -93,7 +93,7 @@ html:not(.pak) .kv{cursor:pointer}
 .ot{font-size:min(4.2vw,2.2vh);margin-top:.35em;opacity:0}
 /* сценка проявляется от кнопки AI, потом на телефон Антона приходят уведомления */
 .scenka{clip-path:circle(0 at 28% 77%)}
-.push{position:absolute;left:50%;top:min(94%,calc(50% + var(--vh)*.5 - 40px));translate:-50% -50%;z-index:2;display:flex;align-items:center;gap:10px;width:max-content;padding:7px 20px 7px 7px;border-radius:15px;background:#fff;box-shadow:0 8px 24px rgba(20,20,20,.24),0 1px 3px rgba(20,20,20,.18);opacity:0;will-change:transform}
+.push{position:absolute;left:50%;top:min(94%,calc(50% + var(--vh)*.5 - 40px));translate:-50% -50%;z-index:2;display:flex;align-items:center;gap:10px;width:max-content;padding:7px 20px 7px 7px;border-radius:15px;background:#fff;box-shadow:0 8px 24px rgba(20,20,20,.24),0 1px 3px rgba(20,20,20,.18);opacity:0;pointer-events:none;will-change:transform}
 .push svg{width:42px;height:42px;border-radius:10px;background:var(--alyj);fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
 .push small{display:block;font-size:11px;line-height:1.2}.push b{display:block;font-size:16px;line-height:1.15}
 
@@ -115,17 +115,15 @@ html:not(.pak) .kv{cursor:pointer}
 @media(min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){.kv{top:auto;bottom:-2%;translate:-50% 0}.push{top:92%}.slova{top:max(15.6%,calc(181.4vw - var(--vh) + 1.2vh))}}
 @media(min-aspect-ratio:1/1){
  .kv{width:max(100vw,calc(var(--vh)*1.77683));height:max(var(--vh),56.28vw);--tl:-7.177%;--tt:-12.752%;--tw:114.354%;--th:125.505%}
- .verh{height:59.405%}
- .levo{top:.319%;height:99.681%}
- .pravo{left:49.94%;top:.425%;width:50.06%;height:99.575%}
- .niz{left:1.794%;top:59.299%;width:96.292%;height:40.701%}
+ .verh{left:0%;top:0%;width:100%;height:59.192%}
+ .levo{left:0%;top:5.101%;width:50.299%;height:93.199%}
+ .pravo{left:49.821%;top:5.207%;width:50.179%;height:93.624%}
+ .niz{left:0%;top:58.448%;width:100%;height:41.552%}
  .ot-t{display:none}.ow{display:block}
  .pech{--ps:min(26vh,17vw)}
  .adres{top:44%;width:44vw}.adres span{font-size:min(2.6vh,22px);margin-top:.5em}
- .lenty{--lw:min(12.5vh,8vw);--cy:59.35%}
- .bant{--bw:min(62vh,44vw)}
  .pak .upak{top:39%;width:min(38vw,62vh);gap:2vh 3vw;grid-template-columns:1fr 1fr}.upak label{width:100%}.upak>div{grid-column:1/3}
- .upak input{font-size:min(5vh,46px)}.upak label{font-size:max(12px,min(2vh,16px))}.upak .kn,.est .kn{padding:1.9vh 26px;font-size:15px}
+ .upak input{font-size:min(5vh,46px)}.upak label{font-size:max(12px,min(2vh,16px))}.upak .kn{padding:1.9vh 26px;font-size:15px}
  .slova{left:24.3%;top:23%;width:27%}
  .ng,.kv2{font-size:min(1.95vw,3.5vh)}.kurs{font-size:min(6.6vw,11.7vh)}.ot{font-size:min(1.6vw,2.9vh)}
  .scenka{clip-path:circle(0 at 53% 71%)}
@@ -133,6 +131,37 @@ html:not(.pak) .kv{cursor:pointer}
  .pod h2{font-size:min(13vw,24vh)}.pod p{margin-top:1.1em}.pod li b{font-size:13vh}.pod ul{margin-top:3vh}.pod{padding:7vh 0 19vh}
 }
 @media(prefers-reduced-motion:reduce){.og,.pech i{animation:none}.og{opacity:.5}}
+
+/* витрина Антона: в конце кнопка на упаковку */
+.dar{position:absolute;left:50%;bottom:max(22px,3.2vh);translate:-50% 0;z-index:3;opacity:0;visibility:hidden;white-space:nowrap;background:var(--alyj)}
+.dar:hover{background:var(--chern)}
+.vitr.idet .dar{visibility:visible}.vitr .push{display:none}
+
+/* показ: как получит, оплата, отправка */
+.pp{display:none;position:relative;min-height:var(--vh);background:var(--alyj);color:#fff;text-align:center;padding:max(18px,2.6vh) 20px max(18px,2.6vh);grid-template-rows:auto 1fr auto;justify-items:center;gap:min(2vh,18px)}
+.vpp .pp{display:grid}.vpp .k,.vpp .sn{display:none}
+.vpp,.vpp body{overflow:auto!important;height:auto!important;background:var(--alyj)}
+.pp h2{font:900 min(11vw,5.6vh,60px)/.92 Druk,Impact,sans-serif;min-height:1.84em;display:grid;align-content:center;max-width:12em;text-wrap:balance}
+.tel{position:relative;height:min(100%,56vh);min-height:300px;aspect-ratio:390/800;border-radius:min(5.2vh,40px);background:var(--chern);padding:min(1vh,8px);box-shadow:0 18px 40px rgba(60,0,4,.45)}
+.ekr{position:relative;width:100%;height:100%;border-radius:min(4.3vh,33px);overflow:hidden;background:#e4e4e4;color:var(--chern);text-align:left;isolation:isolate}
+.sh{display:flex;align-items:center;gap:.6em;background:#fff;padding:2.6vh 1.3em .9em;font-weight:700;font-size:min(1.7vh,14px)}
+.sh i{flex:none;width:2.3em;height:2.3em;border-radius:50%;background:var(--alyj);color:#fff;display:grid;place-items:center;font-style:normal}
+.sh span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz{position:absolute;left:7%;right:12%;bottom:6%;background:#fff;border-radius:min(2vh,16px) min(2vh,16px) min(2vh,16px) 4px;padding:min(1.2vh,10px);font-size:min(1.6vh,13px);line-height:1.25;transform-origin:0 100%;opacity:0}
+.pz img{width:100%;height:auto;border-radius:min(1.2vh,10px);margin-top:.6em}.pz b{display:block;margin-top:.5em}
+.ekr iframe{position:absolute;left:0;top:0;width:390px;height:800px;border:0;transform-origin:0 0;pointer-events:none;background:var(--bum)}
+.okno{position:absolute;inset:0;clip-path:inset(56% 14% 12% 9% round 12px);opacity:0}
+.kns{display:grid;justify-items:center;gap:min(1.8vh,14px);width:100%}
+.kns .kn{min-width:min(78vw,300px);padding:20px 26px}.kns .kn:hover{background:#fff;color:var(--chern)}
+.kns p{font-weight:700;font-size:15px;line-height:1.25;text-wrap:balance}
+.ss{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.ss a,.ss button{padding:8px 0;border:0;background:none;color:#fff;font:700 13px/1.2 Gil,Arial,sans-serif;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.kns [hidden]{display:none}
+@media(min-aspect-ratio:1/1){
+ .pp{grid-template:1fr auto auto 1fr/auto auto;justify-content:center;justify-items:start;text-align:left;column-gap:min(8vw,110px);padding:4vh 5vw}
+ .tel{grid-area:1/1/5/2;align-self:center;height:min(88vh,760px)}
+ .pp h2{grid-area:2/2;font-size:min(5.6vw,12vh,92px);width:7.4em;min-height:2.76em;align-content:end;text-wrap:wrap}.kns{grid-area:3/2;justify-items:start;margin-top:2vh}.ss{justify-content:start}
+}
 </style>
 </head>
 <body>
@@ -142,8 +171,8 @@ html:not(.pak) .kv{cursor:pointer}
   <picture class="karta"><source media="(min-aspect-ratio:1/1)" srcset="i/w-otkrytka.webp"><img src="i/t-otkrytka.webp" alt=""></picture>
   <picture class="karta scenka" id="scenka"><source media="(min-aspect-ratio:1/1)" srcset="i/w-scenka.webp"><img src="i/t-scenka.webp" alt="Влад нажимает кнопку AI на ноутбуке с бантом, из экрана вылетают готовый сайт, ролик и переписка с клиентом, Антон отдыхает, к нему летят деньги"></picture>
   <div class="lenty" id="lenty">
-   <div class="lt ve v1"></div><div class="lt ve v2"></div><div class="lt g g1"></div><div class="lt g g2"></div>
-   <div class="bant"><img class="hl" src="i/b-hvost-l.webp" alt=""><img class="hp" src="i/b-hvost-p.webp" alt=""><img class="bl" src="i/b-levo.webp" alt=""><img class="bp" src="i/b-pravo.webp" alt=""><img class="uz" src="i/b-uzel.webp" alt=""></div>
+   <picture class="karta"><source media="(min-aspect-ratio:1/1)" srcset="i/w-bant.webp"><img src="i/t-bant.webp" alt=""></picture>
+   <video id="rol" muted playsinline preload="auto" aria-hidden="true"></video>
   </div>
   <picture class="ten t-niz"><source media="(min-aspect-ratio:1/1)" srcset="i/w-ten-niz.webp"><img src="i/t-ten-niz.webp" alt=""></picture>
   <div class="kl niz"><picture><source media="(min-aspect-ratio:1/1)" srcset="i/w-niz.webp"><img src="i/t-niz.webp" alt=""></picture>
@@ -151,7 +180,7 @@ html:not(.pak) .kv{cursor:pointer}
    <form class="upak" id="upak" autocomplete="off">
     <label>Кому<input id="komu" maxlength="24" placeholder="Артём" enterkeyhint="next"></label>
     <label>От кого<input id="otk" maxlength="24" placeholder="Антон" enterkeyhint="done"></label>
-    <div id="knopki"><button class="kn" type="submit" id="kop">Скопировать ссылку</button><a class="kn of" id="of" href="https://t.me/yasko_efir_bot?start=anton_sajt_podarok">Оформить подарок</a></div>
+    <div id="knopki"><button class="kn" type="submit" id="kop">Упаковать</button></div>
    </form>
   </div>
   <picture class="ten t-levo"><source media="(min-aspect-ratio:1/1)" srcset="i/w-ten-levo.webp"><img src="i/t-ten-levo.webp" alt=""></picture>
@@ -170,6 +199,22 @@ html:not(.pak) .kv{cursor:pointer}
   </div>
   <div class="push" id="push" aria-hidden="true"><svg viewBox="0 0 42 42"></svg><p><small></small><b></b></p></div>
  </div>
+ <a class="kn dar" id="dar" href="./">Подарить такой же</a>
+</section>
+<section class="pp" id="pp" aria-label="Как получит подарок">
+ <h2 id="ppz" aria-live="polite"></h2>
+ <div class="tel"><div class="ekr" id="ekr">
+  <div class="sh"><i id="ppi"></i><span id="ppo"></span></div>
+  <div class="pz" id="pz"><span id="ppt"></span><img src="i/og.jpg" width="1200" height="630" loading="lazy" alt="Конверт под снегом"><b>Тебе подарок</b></div>
+  <div class="okno" id="okno"></div>
+ </div></div>
+ <div class="kns">
+  <!-- оплату принимает отдел продаж Антона (Света 22.12); имена и пометка про конверт дописываются в сообщение менеджеру скриптом, см. MEN -->
+  <a class="kn" id="opl" href="https://t.me/Soffifly" target="_blank" rel="noopener">Оформить подарок</a>
+  <button class="kn" id="otp" type="button" hidden>Отправить подарок</button>
+  <p id="ppp"></p>
+  <div class="ss"><a id="opl2" href="https://t.me/Soffifly" target="_blank" rel="noopener" hidden>К менеджеру</a><a id="chto" href="/ai-operator-anton/">Что внутри курса</a><button type="button" id="izm">Изменить имена</button></div>
+ </div>
 </section>
 <section class="sn" id="sn">
  <div class="pod">
@@ -178,25 +223,28 @@ html:not(.pak) .kv{cursor:pointer}
   <ul><li><b>6</b>недель</li><li><b>11</b>модулей</li><li><b>7</b><span class="nb">AI-агентов</span></li></ul>
  </div>
  <canvas id="sneg"></canvas>
- <a class="kn" href="/ai-operator-anton/">Что внутри курса</a>
+ <a class="kn" id="vnutri" href="/ai-operator-anton/">Что внутри курса</a>
 </section>
 </main>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), R=document.documentElement, tiho=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const chist=s=>s.replace(/\s+/g,' ').trim().slice(0,24);
-/* имя из ссылки: #кому~от кого */
-let komu='',ot='';
-const chitat=()=>{const h=location.hash.slice(1).split('~');const d=x=>{try{return chist(decodeURIComponent(x||''))}catch(e){return ''}};komu=d(h[0]);ot=d(h[1])};
+/* имя из ссылки: #кому~от кого; третье поле: v = витрина Антона (в конце кнопка «Подарить такой же»), p = показ внутри упаковки. #antona = готовый конверт для сторис Антона */
+let komu='',ot='',rezh='';
+const chitat=()=>{const h=(location.hash=='#antona'?'Артём~Антон~v':location.hash.slice(1)).split('~');const d=x=>{try{return chist(decodeURIComponent(x||''))}catch(e){return ''}};komu=d(h[0]);ot=d(h[1]);rezh=h[2]||''};
 chitat();
-const pak=!location.hash.slice(1); if(pak)R.classList.add('pak');
+const pak=!location.hash.slice(1); if(pak)R.classList.add('pak');if(rezh=='v')R.classList.add('vitr');
+/* метка места (?p=…) едет дальше на сайт и на упаковку */
+for(const q of ['#vnutri','#chto','#dar'])$(q).href=$(q).getAttribute('href')+location.search;
+if(rezh=='v'){const v=$('#vnutri');v.textContent='Подарить такой же';v.href='./'+location.search}
 
 /* огоньки поверх нарисованных: [x%,y%] от всей картинки */
-const OG={t:{verh:[[25.66,7.18],[74.48,7.14],[68.7,23.87],[31.07,23.82],[49.87,35.33]],levo:[[5.59,28.11],[14.83,40.21],[25.08,56.32],[4.89,74.08]],pravo:[[94.21,28.14],[84.99,40.24],[74.73,56.43],[94.62,74.07]]},
- w:{verh:[[34.1,8.87],[65.46,8.67],[38.44,30.02],[61.67,30.08],[49.86,42.79]],levo:[[4.67,19.51],[11.24,37.85],[20.92,63.16],[4.58,88.33]],pravo:[[95.27,19.55],[88.37,37.88],[78.95,63.12],[95.28,88.31]]}};
-const BX={t:{verh:[0,0,100,49.94],levo:[0,15.73,50,68.361],pravo:[49.894,15.73,50.106,68.66]},w:{verh:[0,0,100,59.405],levo:[0,.319,50,99.681],pravo:[49.94,.425,50.06,99.575]}};
+const OG={t:{verh:[[70.5,7.31],[81.63,10.79],[77.57,12.65],[83,3.95],[14.62,21.5],[23.1,21.91],[8.54,22.32],[8.84,24.51]],pravo:[[85.56,42.48],[92.2,43.14],[85.63,45.31]],levo:[[12.1,60.4],[15.21,61.22]]},
+ w:{verh:[[18.92,26.5],[21.31,23.36],[24.46,23.63],[26.0,25.68],[65.85,8.47],[68.23,5.19],[73.0,2.46],[74.23,6.15],[71.31,17.62]],pravo:[[89.08,39.34],[91.62,38.39]],levo:[[9.69,64.89],[12.0,64.07],[13.54,66.53]],niz:[[76.23,82.1],[78.85,80.6],[81.85,81.97]]}};
+const BX={t:{verh:[0.0,0.0,100.0,50.0],levo:[0.0,12.62,49.841,71.411],pravo:[48.99,12.62,51.01,71.352],niz:[0.0,49.761,100.0,50.239]},w:{verh:[0.0,0.0,100.0,59.192],levo:[0.0,5.101,50.299,93.199],pravo:[49.821,5.207,50.179,93.624],niz:[0.0,58.448,100.0,41.552]}};
 for(const f of ['t','w'])for(const g in OG[f])for(const [x,y] of OG[f][g]){const b=BX[f][g],e=document.createElement('i');e.className='og '+(f=='t'?'ot-t':'ow');
- e.style.cssText=`left:${(x-b[0])/b[2]*100}%;top:${(y-b[1])/b[3]*100}%;--os:${(f=='t'?8.5:4.6)/b[2]*100}%;--d:${-3.6+Math.hypot(x-50,y-50)/70*3}s`;$('.kl.'+g).append(e)}
+ e.style.cssText=`left:${(x-b[0])/b[2]*100}%;top:${(y-b[1])/b[3]*100}%;--os:${(f=='t'?4.6:2.5)/b[2]*100}%;--d:${-3.6+Math.hypot(x-50,y-50)/70*3}s`;$('.kl.'+g).append(e)}
 
 /* подгон имени под ширину и высоту */
 const vlez=(el,w,h)=>{el.style.fontSize='100px';const r=el.scrollWidth||1;let tw=0;const g=document.createRange();g.selectNodeContents(el);tw=g.getBoundingClientRect().width/(el._m||1);el.style.fontSize=Math.max(20,Math.min(h,100*w/Math.max(tw,1)))+'px'};
@@ -210,10 +258,71 @@ const slova=()=>{
  $('#ng').hidden=!komu;
  $('#ot').textContent=ot?'Дарит '+ot:''; $('#mesto').textContent=komu?komu+', это твоё место на\u00a0курсе':'Твоё место на\u00a0курсе'; razmer()};
 
+/* конверт припорошён: снег лежит несколько секунд, разлетается, как от дыхания, и конверт открывается сам */
+let pur=null;
+const zaporoshit=async()=>{ if(pak||tiho)return;
+ const k=$('#k'),im=new Image();im.src='i/'+(innerWidth>=innerHeight?'w':'t')+'-snezh.webp';try{await im.decode()}catch(e){return}
+ const mk=()=>{const c=document.createElement('canvas');c.className='pur';k.append(c);return c}, sl=mk(), le=mk(), x=sl.getContext('2d'), y=le.getContext('2d');
+ let W,H,q,s,N,atl,KL,T=96;const rn=Math.random,holst=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c};
+ const razlozhit=()=>{ q=Math.min(devicePixelRatio||1,2);W=k.clientWidth;H=k.clientHeight;for(const c of[sl,le]){c.width=W*q;c.height=H*q}
+  const r=$('#kv').getBoundingClientRect(),b=k.getBoundingClientRect();x.setTransform(q,0,0,q,0,0);y.setTransform(q,0,0,q,0,0);x.drawImage(im,r.left-b.left,r.top-b.top,r.width,r.height);
+  s=Math.sqrt(W*H/1500);const nx=Math.ceil(W/s),ny=Math.ceil(H/s);N=nx*ny;
+  /* где лежит белый снег, а где видно красную печать */
+  const m=holst(nx,ny),mx=m.getContext('2d',{willReadFrequently:true});mx.drawImage(sl,0,0,nx,ny);const d=mx.getImageData(0,0,nx,ny).data,bel=[];for(let i=0;i<N;i++)if(d[i*4+1]>205)bel.push(i);
+  /* комочки вырезаются из самого снега */
+  T=Math.ceil(s*2*q);const st=24,ry=Math.ceil(180/st);atl=holst(T*st,T*ry);const a=atl.getContext('2d');
+  for(let i=0;i<180;i++){const X=(i%st+.5)*T,Y=((i/st|0)+.5)*T,R0=T*(.2+rn()*.14);a.fillStyle=a.strokeStyle='#fff';
+   if(i%4==3){a.lineCap='round';a.lineWidth=T*.05;for(let j=0;j<6;j++){const u=j*Math.PI/3,c=Math.cos(u),w=Math.sin(u),L=T*.42;a.beginPath();a.moveTo(X,Y);a.lineTo(X+c*L,Y+w*L);for(const z of[.45,.72])for(const o of[-1,1]){const e=u+o*.95,b=L*(z>.6?.24:.34);a.moveTo(X+c*L*z,Y+w*L*z);a.lineTo(X+c*L*z+Math.cos(e)*b,Y+w*L*z+Math.sin(e)*b)}a.stroke()}}
+   else for(let j=0;j<26;j++){const u=rn()*6.3,v=Math.sqrt(rn())*R0;a.beginPath();a.arc(X+Math.cos(u)*v*1.15,Y+Math.sin(u)*v*.85,R0*(.12+rn()*.26),0,7);a.fill()}}
+  a.globalCompositeOperation='source-atop';
+  for(let i=0;i<180;i++){const X=i%st*T,Y=(i/st|0)*T,g=bel[rn()*bel.length|0]||0;a.save();a.beginPath();a.rect(X,Y,T,T);a.clip();a.drawImage(sl,Math.min(W*q-T,Math.max(0,(g%nx)*s*q-T/4)),Math.min(H*q-T,Math.max(0,(g/nx|0)*s*q-T/4)),T,T,X,Y,T,T);
+   const l=a.createLinearGradient(X+T*.25,Y+T*.2,X+T*.72,Y+T*.8);l.addColorStop(0,'rgba(255,255,255,.95)');l.addColorStop(.5,'rgba(255,255,255,.6)');l.addColorStop(1,i%4==3?'rgba(255,255,255,.8)':'rgba(176,181,192,.5)');a.fillStyle=l;a.fillRect(X,Y,T,T);a.restore()}
+  const O=[W*.5,H*.56],D=Math.hypot(Math.max(O[0],W-O[0]),Math.max(O[1],H-O[1]));KL=[];
+  for(let i=0;i<N;i++){const X=(i%nx+.5)*s,Y=((i/nx|0)+.5)*s,dx=X-O[0],dy=Y-O[1],l=Math.hypot(dx,dy)||1,n=.5+.5*Math.sin(X*.021+Y*.013)*Math.sin(Y*.027-X*.011);
+   KL.push({X,Y,ux:dx/l,uy:dy/l,l:l/D,t:.12+Math.pow(l/D,.85)*.95+n*.26+rn()*.16,st:0,bel:d[i*4+1]>205})}
+  KL.sort((a,b)=>a.t-b.t)};
+ razlozhit();
+ /* пока снег лежит, с неба тихо падают редкие снежинки */
+ const pyat=holst(64,64),pg=pyat.getContext('2d'),gr=pg.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');pg.fillStyle=gr;pg.fillRect(0,0,64,64);
+ const ten=holst(64,64),tg=ten.getContext('2d'),g2=tg.createRadialGradient(32,32,0,32,32,32);g2.addColorStop(0,'rgba(40,44,54,.5)');g2.addColorStop(1,'rgba(40,44,54,0)');tg.fillStyle=g2;tg.fillRect(0,0,64,64);
+ const nebo=Array.from({length:46},()=>({x:rn()*W,y:rn()*H,r:1.2+rn()*rn()*5,f:rn()*6,vx:0,vy:0}));
+ let t0=0,pr=performance.now(),i0=0,P=[],st=[],zhiv=true;
+ const kadr=t=>{ if(!zhiv)return;requestAnimationFrame(kadr);const dt=Math.min(.034,(t-pr)/1000);pr=t;y.clearRect(0,0,W,H);const v=t0?(t-t0)/1000:0,M=H/844;
+  if(t0){
+   /* фронт дыхания: сорвать комки, под ними открывается конверт */
+   while(i0<KL.length&&KL[i0].t<v){const c=KL[i0++];st.push([c,0]);const n=c.bel?(dt>.026?1:3):0;
+    for(let j=0;j<n;j++){const u=(420+rn()*980)*(1.25-c.l*.5)*M,a=(rn()-.5)*.9,ca=Math.cos(a),sa=Math.sin(a),kr=rn();
+     P.push({x:c.X+(rn()-.5)*s,y:c.Y+(rn()-.5)*s,vx:(c.ux*ca-c.uy*sa)*u,vy:(c.uy*ca+c.ux*sa)*u-60*M,z:0,vz:kr<.05?1.6+rn()*2.4:rn()*.9,r:s*(j?.16+rn()*.3:.4+rn()*.5),k:rn()*180|0,a:rn()*6.3,va:(rn()-.5)*11,t:0,T:.75+rn()*.95,f:rn()*6.3})}
+    if(rn()<.1)P.push({x:c.X,y:c.Y,vx:c.ux*(200+rn()*300)*M,vy:c.uy*(200+rn()*300)*M-40,z:0,vz:.7,r:s*(2+rn()*2.4),k:-1,a:0,va:0,t:0,T:.7+rn()*.7,f:rn()*6})}
+   x.globalCompositeOperation='destination-out';for(let i=st.length;i--;){const e=st[i],c=e[0];x.globalAlpha=.5;const w=s*(2.5+e[1]*.35);x.drawImage(pyat,c.X-w/2+(rn()-.5)*s*.5,c.Y-w/2+(rn()-.5)*s*.5,w,w);if(++e[1]>6)st.splice(i,1)}x.globalAlpha=1;
+   for(let i=P.length;i--;){const p=P[i];if((p.t+=dt)>p.T||p.x<-90||p.x>W+90||p.y<-90||p.y>H+90){P[i]=P[P.length-1];P.pop();continue}
+    const o=Math.exp(-1.7*dt);p.vx=p.vx*o+Math.sin(p.y*.017+v*6+p.f)*430*dt;p.vy=p.vy*o+Math.cos(p.x*.019+v*5+p.f)*380*dt+210*M*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.a+=p.va*dt;
+    const l=p.t/p.T,w=p.r*1.25*(1+p.z)*(1-l*.3),al=Math.min(1,(1-l)*2.2);
+    if(p.k<0){y.globalAlpha=al*.13;y.drawImage(pyat,p.x-w*1.6,p.y-w*1.6,w*3.2,w*3.2);continue}
+    if(p.r>s*.3){const h=6+p.z*60;y.globalAlpha=al*.55/(1+p.z*2);y.drawImage(ten,p.x-w*.8+h*.35,p.y-w*.8+h,w*1.6,w*1.6)}
+    y.globalAlpha=al;const ca=Math.cos(p.a)*q,sa=Math.sin(p.a)*q;y.setTransform(ca,sa,-sa,ca,p.x*q,p.y*q);y.drawImage(atl,p.k%24*T,(p.k/24|0)*T,T,T,-w,-w,w*2,w*2);y.setTransform(q,0,0,q,0,0)}
+   y.globalAlpha=1}
+  for(const f of nebo){if(t0&&v>.1){const dx=f.x-W*.5,dy=f.y-H*.56,l=Math.hypot(dx,dy)||1;f.vx+=dx/l*1500*dt;f.vy+=dy/l*1500*dt}
+   f.x+=(f.vx+Math.sin(t*.0008+f.f)*9)*dt;f.y+=(f.vy+18+f.r*7)*dt;if(!t0&&f.y>H+8){f.y=-8;f.x=rn()*W}
+   const w=f.r*2.4;y.globalAlpha=.5;y.drawImage(ten,f.x-w*.7+3,f.y-w*.7+7,w*1.4,w*1.4);y.globalAlpha=.95;y.drawImage(pyat,f.x-w,f.y-w,w*2,w*2)}y.globalAlpha=1;
+  if(t0&&i0>=KL.length&&!st.length&&!P.length){zhiv=false;sl.remove();le.remove()}
+ };
+ const sh=innerWidth;const naRazmer=()=>{if(!t0&&innerWidth!=sh)razlozhit()};addEventListener('resize',naRazmer);
+ let tm=0;const zhdat=()=>{if(document.hidden)return document.addEventListener('visibilitychange',zhdat,{once:true});tm=setTimeout(()=>pur&&pur.dun(),rezh=='p'?1100:4000)};
+ pur={dun(){if(t0)return;clearTimeout(tm);t0=pr=performance.now();R.dataset.sneg='letit';setTimeout(()=>{pur=null;R.dataset.sneg='sduto'},1500);setTimeout(()=>otkryt_(),3000)},zhdat};
+ requestAnimationFrame(kadr)};
+
+/* ролик банта: заранее запускаем и ставим на первый кадр; если телефон не даёт (экономия заряда), играет запасная картинка */
+const rol=$('#rol'), rolik=()=>'i/'+(innerWidth>=innerHeight?'w':'t')+'-bant'; let rolOk=false, zapas=null;
+if(!pak&&!tiho){rol.src=rolik()+'.mp4';const net=()=>{if(!rolOk&&!zapas)zapas=fetch(rolik()+'-zapas.webp').then(r=>r.blob()).catch(()=>null)};
+ rol.addEventListener('error',net);const pr=rol.play();pr?.then(()=>{rolOk=true;rol.pause();rol.currentTime=0},net)}
+const bant=()=>{if(tiho)return;const kart=async()=>{const z=zapas&&await zapas;if(z)document.querySelectorAll('#lenty img,#lenty source').forEach(e=>e.tagName=='IMG'?e.src=URL.createObjectURL(z):e.remove())};
+ if(!rolOk)return kart();rol.requestVideoFrameCallback?rol.requestVideoFrameCallback(()=>rol.style.opacity=1):rol.addEventListener('timeupdate',()=>rol.style.opacity=1,{once:true});rol.play().catch(kart)};
+
 /* раскрытие */
 let otkryt=false; 
 const A=(s,k,o)=>{const e=typeof s=='string'?$(s):s;return e.animate(k,{fill:'both',...o})};
-const otkryt_=()=>{ if(otkryt)return; otkryt=true; slova(); if(navigator.vibrate)try{navigator.vibrate(18)}catch(e){}
+const otkryt_=()=>{ if(otkryt)return; otkryt=true; slova(); if(navigator.vibrate&&navigator.userActivation?.hasBeenActive)try{navigator.vibrate(18)}catch(e){}
  const T=tiho?.01:1, d=(del,dur,easing='cubic-bezier(.45,.05,.2,1)')=>({delay:del*T,duration:dur*T,easing});
  $('#pech').animate([{transform:'scale(1)'},{transform:'scale(.9)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:420*T,easing:'ease-out'});
  A('.verh',[{transform:'rotateX(0)',filter:'brightness(1)'},{transform:'rotateX(58deg)',filter:'brightness(.94)',offset:.6},{transform:'rotateX(128deg)',filter:'brightness(.8)'}],d(330,2300,'cubic-bezier(.4,0,.6,1)'));
@@ -224,38 +333,50 @@ const otkryt_=()=>{ if(otkryt)return; otkryt=true; slova(); if(navigator.vibrate
  A('.t-pravo',[{transform:'translateY(5px) scaleX(1)',opacity:.42},{transform:'translateY(20px) scaleX(.7)',opacity:.42,offset:.4},{transform:'scaleX(.05)',opacity:0}],d(2060,1050,'cubic-bezier(.45,0,.4,1)'));
  A('.niz',[{transform:'rotateX(0)',filter:'brightness(1)'},{transform:'rotateX(-128deg)',filter:'brightness(.82)'}],d(2560,1500,'cubic-bezier(.45,0,.4,1)'));
  A('.t-niz',[{transform:'scaleY(1)',opacity:0},{transform:'translateY(-14px) scaleY(.8)',opacity:.5,offset:.4},{transform:'scaleY(.05)',opacity:0}],d(2560,950,'cubic-bezier(.45,0,.4,1)'));
- /* бант развязывается: петли втягиваются в узел, концы уходят, ленты разъезжаются */
- const b=4250, e='cubic-bezier(.55,0,.3,1)';
- A('.bl',[{transform:'none'},{transform:'scale(.9,1.04) rotate(-5deg)',offset:.22},{transform:'scale(.42,.66) rotate(14deg)',offset:.75},{transform:'scale(.05,.3) rotate(20deg)',opacity:0}],d(b,880,e));
- A('.bp',[{transform:'none'},{transform:'scale(.9,1.04) rotate(5deg)',offset:.22},{transform:'scale(.42,.66) rotate(-14deg)',offset:.75},{transform:'scale(.05,.3) rotate(-20deg)',opacity:0}],d(b+90,880,e));
- A('.hl',[{transform:'none'},{transform:'scale(1.02,1.2) rotate(7deg)',offset:.5},{transform:'translate(-70%,190%) rotate(48deg)'}],d(b,1500,e));
- A('.hp',[{transform:'none'},{transform:'scale(1.02,1.2) rotate(-7deg)',offset:.5},{transform:'translate(70%,190%) rotate(-48deg)'}],d(b+90,1500,e));
- A('.uz',[{transform:'none',opacity:1},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'scale(.2)',opacity:0}],d(b+420,560,e));
- A('.g1',[{transform:'none'},{transform:'translateX(-104%)'}],d(b+850,900,'cubic-bezier(.6,0,.3,1)'));
- A('.g2',[{transform:'none'},{transform:'translateX(104%)'}],d(b+850,900,'cubic-bezier(.6,0,.3,1)'));
- A('.v1',[{transform:'none'},{transform:'translateY(-104%)'}],d(b+980,900,'cubic-bezier(.6,0,.3,1)'));
- A('.v2',[{transform:'none'},{transform:'translateY(104%)'}],d(b+980,900,'cubic-bezier(.6,0,.3,1)'));
+ /* бант развязывается и слетает (ролик 2,4 с), в конце ролик растворяется в чистой открытке */
+ const b=3900; setTimeout(bant,b*T); A('#lenty',[{opacity:1},{opacity:0}],d(b+2330,260,'linear'));
  /* имя выпрыгивает по буквам, за ним проявляется сценка */
- const n=b+1500, pr='cubic-bezier(.2,.9,.3,1)';
+ const n=b+1950, pr='cubic-bezier(.2,.9,.3,1)';
  setTimeout(()=>{R.classList.add('idet');razmer()},(n-60)*T);
  [...$('#imya').children].forEach((s,i)=>A(s,[{transform:`translateY(${innerHeight*.42}px) scale(.3,.5) rotate(${i%2?26:-26}deg)`,opacity:0},{opacity:1,offset:.12},{transform:`translateY(${-innerHeight*.05}px) scale(1.06,1.16) rotate(${i%2?-7:7}deg)`,opacity:1,offset:.5},{transform:'translateY(6px) scale(1.06,.9)',offset:.7},{transform:'translateY(-4px) scale(.98,1.03)',offset:.85},{transform:'none',opacity:1}],d(n+i*70,980,'ease-in-out')));
  const sh=innerWidth>=innerHeight, [cx,cy]=sh?[53,71]:[28,77];
  A('#scenka',[{clipPath:`circle(0% at ${cx}% ${cy}%)`},{clipPath:`circle(130% at ${cx}% ${cy}%)`}],d(n+480,1250,'cubic-bezier(.5,0,.3,1)'));
  const vsp=(q,del)=>A(q,[{opacity:0,transform:'translateY(18px) scale(.94)'},{opacity:1,transform:'none'}],d(del,520,pr));
- vsp('#ng',n+900);vsp('.kv2',n+1020);vsp('.kurs',n+1180);vsp('#ot',n+1420);
+ vsp('#ng',n+900);vsp('.kv2',n+1020);vsp('.kurs',n+1180);vsp('#ot',n+1420);if(rezh=='v')vsp('#dar',n+2300);
  setTimeout(uved,(n+2000)*T);
  setTimeout(()=>{$('#lenty').remove();document.querySelectorAll('.kl,.ten').forEach(x=>x.remove());R.classList.remove('zakryt');sneg()},(n+1900)*T);
 };
-$('#kv').addEventListener('click',e=>{if(pak&&!e.target.closest('.pech'))return;if(pak){upak();history.pushState(1,'')}otkryt_()});
-/* в режиме упаковки имя на открытку берётся из полей */
+$('#kv').addEventListener('click',e=>{if(pak){if(e.target.closest('.pech'))$('#upak').requestSubmit();return}if(pur){pur.dun();return}otkryt_()});
+/* упаковка: имена → показ, как подарок получат → оплата → отправка */
 $('#upak').addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement.matches('input'))scrollTo(0,0)},120));
-const upak=()=>{komu=chist($('#komu').value);ot=chist($('#otk').value)};
-['#komu','#otk'].forEach(q=>$(q).addEventListener('input',upak));
-$('#upak').addEventListener('submit',async e=>{e.preventDefault();upak();if(!komu){$('#komu').focus();return}
- const u=location.origin+location.pathname+'#'+encodeURIComponent(komu)+'~'+encodeURIComponent(ot);let ok=true;
- try{await navigator.clipboard.writeText(u)}catch(_){const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
- R.dataset.ssylka=u;$('#knopki').classList.add('est');$('#kop').textContent=ok?'Скопировано':'Скопировать';if(!ok)prompt('Ссылка на конверт',u);setTimeout(()=>$('#kop').textContent='Скопировать',2600)});
-addEventListener('hashchange',()=>location.reload());addEventListener('popstate',()=>{if(pak&&otkryt)location.reload()});
+const PAM='podarok_upakovka', pam=z=>{try{if(z===undefined)return JSON.parse(localStorage.getItem(PAM)||'null');z?localStorage.setItem(PAM,JSON.stringify(z)):localStorage.removeItem(PAM)}catch(e){return null}};
+const ssylka=()=>location.origin+location.pathname+'#'+encodeURIComponent(komu)+'~'+encodeURIComponent(ot);
+let hod=0;
+/* сообщение Софии, нашему отделу продаж (Света 22.12), уже с именами и меткой Антона */
+const MEN='https://t.me/Soffifly?text=', zayavka=()=>MEN+encodeURIComponent('Привет! Хочу подарить курс AI-Оператор\nКому: '+komu+(ot?'\nОт кого: '+ot:'')+'\nЭто с конверта Антона');
+const shag=o=>{$('#opl').hidden=o;$('#otp').hidden=!o;$('#opl2').hidden=!o;$('#chto').hidden=o;$('#ppp').textContent=o?'Менеджер подтвердил оплату? Отправляй':'Менеджер примет оплату, потом отправишь ссылку'};
+const pokaz=opl=>{const g=++hod,E=$('#ekr'),W=$('#okno'),z=t=>$('#ppz').textContent=t,zh=t=>new Promise(r=>setTimeout(r,t));
+ $('#ppo').textContent=ot||'Ты';$('#ppi').textContent=(ot||'Ты')[0];$('#ppt').textContent=komu+', это тебе';shag(opl);$('#opl').href=$('#opl2').href=zayavka();
+ R.classList.add('vpp');scrollTo(0,0);W.innerHTML='';for(const e of[W,$('#pz')])e.getAnimations().forEach(a=>a.cancel());z(komu+' получает сообщение');
+ (async()=>{await zh(500);if(g!=hod)return;A('#pz',[{opacity:0,transform:'translateY(24px) scale(.6)'},{opacity:1,transform:'translateY(-3px) scale(1.03)',offset:.7},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'});
+  const f=document.createElement('iframe');f.title='Конверт';f.tabIndex=-1;const mas=()=>f.style.transform=`scale(${E.clientWidth/390})`;f.style.height=390*E.clientHeight/E.clientWidth+'px';mas();new ResizeObserver(mas).observe(E);
+  await zh(1500);if(g!=hod)return;f.src=location.pathname+'?pokaz#'+encodeURIComponent(komu)+'~'+encodeURIComponent(ot)+'~p';W.append(f);
+  const D=()=>f.contentDocument?.documentElement;for(let i=0;i<80&&!D()?.classList.contains('gotov');i++)await zh(100);if(g!=hod)return;
+  A(W,[{opacity:0,clipPath:'inset(56% 14% 12% 9% round 12px)'},{opacity:1,offset:.25},{opacity:1,clipPath:'inset(0 0 0 0 round 0px)'}],{duration:620,easing:'cubic-bezier(.5,0,.2,1)'});z('Открывает конверт');
+  for(let i=0;i<250&&!D()?.classList.contains('idet');i++)await zh(100);if(g!=hod)return;z(opl||!$('#otp').hidden?'Теперь отправь подарок':'И вот подарок')})()};
+$('#upak').addEventListener('submit',e=>{e.preventDefault();komu=chist($('#komu').value);ot=chist($('#otk').value);if(!komu){$('#komu').focus();return}document.activeElement.blur();history.pushState(1,'');pam({k:komu,o:ot,s:0,t:Date.now()});pokaz(false)});
+/* нажали «Оформить»: чат с менеджером открывается в Телеграме, а здесь уже ждёт отправка */
+for(const q of['#opl','#opl2'])$(q).addEventListener('click',()=>{pam({k:komu,o:ot,s:1,t:Date.now()});setTimeout(()=>{shag(true);$('#ppz').textContent='Теперь отправь подарок'},700)});
+$('#otp').addEventListener('click',async()=>{const u=ssylka(),t=komu+', это тебе',k=$('#otp');
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({text:t,url:u});return}catch(e){if(e.name=='AbortError')return}
+ let ok=true;try{await navigator.clipboard.writeText(t+'\n'+u)}catch(_){const a=document.createElement('textarea');a.value=t+'\n'+u;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ if(!ok)return prompt('Ссылка на конверт',u);k.textContent='Скопировано';setTimeout(()=>k.textContent='Отправить подарок',2600)});
+const nazad=()=>{hod++;$('#okno').innerHTML='';R.classList.remove('vpp');pam(null);scrollTo(0,0);razmer()};
+$('#izm').addEventListener('click',()=>history.state?history.back():nazad());
+addEventListener('popstate',()=>{if(pak&&R.classList.contains('vpp'))nazad()});
+/* вернулся из Телеграма, а страница перезагрузилась: имена и шаг на месте (неделю) */
+if(pak){const z=pam();if(z&&z.k&&Date.now()-z.t<6048e5){komu=$('#komu').value=chist(z.k);ot=$('#otk').value=chist(z.o||'');if(z.s)setTimeout(()=>pokaz(true),0)}}
+addEventListener('hashchange',()=>location.reload());
 
 /* уведомления на телефон Антона: что сделали агенты */
 const UV=[['<rect x="9" y="11" width="24" height="20" rx="3"/><path d="M9 17h24M14 23h8M14 27h5"/>','AI-сайты','Сайт готов'],['<rect x="13" y="8" width="16" height="26" rx="3.5"/><path d="M19 16.5v9l7-4.5z" fill="#fff"/>','AI-видео','Ролик снят'],['<rect x="8" y="13" width="26" height="16" rx="3"/><circle cx="21" cy="21" r="3.6"/><path d="M12.5 21h.1M29.5 21h.1"/>','AI-продавец','Оплата пришла']];
@@ -284,8 +405,8 @@ const sneg=()=>{const c=$('#sneg'),s=$('#sn'),x=c.getContext('2d');let W,H,q,gt=
 
 slova();
 addEventListener('resize',razmer);
-const vazhn=[...document.images].map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r}));
-Promise.race([Promise.all([document.fonts.load('900 60px Druk','Марина'),document.fonts.load('700 16px Gil','Марина'),...vazhn]),new Promise(r=>setTimeout(r,6000))]).then(()=>{razmer();R.classList.add('gotov')});
+const vazhn=[...document.images].filter(i=>i.loading!='lazy').map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r}));
+Promise.race([Promise.all([document.fonts.load('900 60px Druk','Марина'),document.fonts.load('700 16px Gil','Марина'),...vazhn]),new Promise(r=>setTimeout(r,6000))]).then(async()=>{razmer();await zaporoshit();R.classList.add('gotov');pur?.zhdat()});
 })();
 </script>
 </body>
