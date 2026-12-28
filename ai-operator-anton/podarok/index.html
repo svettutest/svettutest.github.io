@@ -209,11 +209,11 @@ html:not(.pak) .kv{cursor:pointer}
   <div class="okno" id="okno"></div>
  </div></div>
  <div class="kns">
-  <!-- оплату принимает отдел продаж Антона (Света 22.12); имена и пометка про конверт дописываются в сообщение менеджеру скриптом, см. MEN -->
-  <a class="kn" id="opl" href="https://t.me/Soffifly" target="_blank" rel="noopener">Оформить подарок</a>
+  <!-- оплату принимает Влад в личке (Света 28.12); имена и пометка про конверт дописываются в сообщение Владу скриптом, см. MEN -->
+  <a class="kn" id="opl" href="https://t.me/Vlad_yasko" target="_blank" rel="noopener">Оформить подарок</a>
   <button class="kn" id="otp" type="button" hidden>Отправить подарок</button>
   <p id="ppp"></p>
-  <div class="ss"><a id="opl2" href="https://t.me/Soffifly" target="_blank" rel="noopener" hidden>К менеджеру</a><a id="chto" href="/ai-operator-anton/">Что внутри курса</a><button type="button" id="izm">Изменить имена</button></div>
+  <div class="ss"><a id="opl2" href="https://t.me/Vlad_yasko" target="_blank" rel="noopener" hidden>Написать Владу</a><a id="chto" href="/ai-operator-anton/">Что внутри курса</a><button type="button" id="izm">Изменить имена</button></div>
  </div>
 </section>
 <section class="sn" id="sn">
@@ -352,9 +352,9 @@ $('#upak').addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeEl
 const PAM='podarok_upakovka', pam=z=>{try{if(z===undefined)return JSON.parse(localStorage.getItem(PAM)||'null');z?localStorage.setItem(PAM,JSON.stringify(z)):localStorage.removeItem(PAM)}catch(e){return null}};
 const ssylka=()=>location.origin+location.pathname+'#'+encodeURIComponent(komu)+'~'+encodeURIComponent(ot);
 let hod=0;
-/* сообщение Софии, нашему отделу продаж (Света 22.12), уже с именами и меткой Антона */
-const MEN='https://t.me/Soffifly?text=', zayavka=()=>MEN+encodeURIComponent('Привет! Хочу подарить курс AI-Оператор\nКому: '+komu+(ot?'\nОт кого: '+ot:'')+'\nЭто с конверта Антона');
-const shag=o=>{$('#opl').hidden=o;$('#otp').hidden=!o;$('#opl2').hidden=!o;$('#chto').hidden=o;$('#ppp').textContent=o?'Менеджер подтвердил оплату? Отправляй':'Менеджер примет оплату, потом отправишь ссылку'};
+/* сообщение Владу в личку (Света 28.12: «Пусть они Владу сразу пишут»), уже с именами и меткой Антона */
+const MEN='https://t.me/Vlad_yasko?text=', zayavka=()=>MEN+encodeURIComponent('Влад, привет! Хочу подарить курс AI-Оператор\nКому: '+komu+(ot?'\nОт кого: '+ot:'')+'\nЭто с конверта Антона');
+const shag=o=>{$('#opl').hidden=o;$('#otp').hidden=!o;$('#opl2').hidden=!o;$('#chto').hidden=o;$('#ppp').textContent=o?'Влад подтвердил оплату? Отправляй':'Напиши Владу, после оплаты отправишь ссылку'};
 const pokaz=opl=>{const g=++hod,E=$('#ekr'),W=$('#okno'),z=t=>$('#ppz').textContent=t,zh=t=>new Promise(r=>setTimeout(r,t));
  $('#ppo').textContent=ot||'Ты';$('#ppi').textContent=(ot||'Ты')[0];$('#ppt').textContent=komu+', это тебе';shag(opl);$('#opl').href=$('#opl2').href=zayavka();
  R.classList.add('vpp');scrollTo(0,0);W.innerHTML='';for(const e of[W,$('#pz')])e.getAnimations().forEach(a=>a.cancel());z(komu+' получает сообщение');
